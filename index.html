@@ -4,81 +4,285 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iberia Hyperscale</title>
-<meta name="description" content="Desarrollo de suelo y centros de datos de gran escala en la península ibérica.">
+<meta name="description" content="Plataforma de promoción de suelo y centros de datos para inteligencia artificial en la península ibérica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#15202b; --muted:#5b6b7a; --line:#e3e8ee; --accent:#1f5f8b; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
-  header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  header { padding-top: 48px; padding-bottom: 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
-  .brand { font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:15px; }
-  nav a { color:var(--muted); text-decoration:none; margin-left:20px; font-size:14px; }
-  nav a:hover { color:var(--ink); }
-  h1 { font-size: clamp(30px, 5vw, 44px); line-height:1.15; margin: 56px 0 16px; font-weight:600; }
-  .lead { font-size:19px; color:var(--muted); max-width:640px; margin:0 0 48px; }
-  section { padding: 32px 0; border-top:1px solid var(--line); }
-  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 16px; font-weight:600; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:24px; }
-  .grid h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
-  .grid p { margin:0; color:var(--muted); font-size:15px; }
-  a.mail { color:var(--accent); text-decoration:none; font-weight:600; }
-  footer { padding:32px 24px 56px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:32px; }
-  footer p { margin:4px 0; }
-  .lang { font-size:13px; color:var(--muted); }
+  :root{
+    --ink:#0b1220; --ink-2:#1c2a3f; --muted:#5b6b7f; --line:#e6eaf0;
+    --bg:#ffffff; --soft:#f4f6fa; --accent:#2563eb; --accent-2:#22d3ee; --glow:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:absolute;top:0;left:0;right:0;z-index:5}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+  .brand .dot{width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 0 18px var(--accent-2)}
+  nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0}
+  nav a.lnk{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;font-weight:500}
+  nav a.lnk:hover{color:#fff}
+
+  /* HERO */
+  .hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#1e3a8a 0%,transparent 60%),linear-gradient(180deg,#0b1220 0%,#0f1b33 100%);color:#fff;overflow:hidden}
+  .hero .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 90%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:130px;padding-bottom:90px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin-bottom:18px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent-2)}
+  h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,#93c5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:rgba(255,255,255,.78);max-width:560px;margin:0 0 30px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600;box-shadow:0 10px 30px rgba(34,211,238,.25)}
+  .cta:hover{transform:translateY(-1px)}
+  .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none;margin-left:10px}
+  .racks{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+
+  /* STATS */
+  .stats{background:var(--ink-2);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:28px 20px;border-right:1px solid rgba(255,255,255,.08)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .stat b small{font-size:16px;font-weight:600;color:var(--accent-2);margin-left:4px}
+  .stat span{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.7)}
+
+  /* SECTIONS */
+  section{padding:84px 0}
+  section.soft{background:var(--soft)}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 12px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 44px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,18,32,.08)}
+  .card .ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#dbeafe,#cffafe);display:grid;place-items:center;margin-bottom:18px}
+  .card h3{margin:0 0 8px;font-size:18px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  /* MAP */
+  .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .map{width:100%;height:auto}
+  .legend{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .legend li{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .legend .pin{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+  .legend b{display:block;font-size:15px}
+  .legend span{color:var(--muted);font-size:14px}
+
+  /* PHASES */
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .phase{padding:30px;border-right:1px solid var(--line);position:relative}
+  .phase:last-child{border-right:0}
+  .phase .n{font-size:44px;font-weight:800;color:#dbeafe;line-height:1;margin-bottom:10px}
+  .phase h3{margin:0 0 8px;font-size:17px}
+  .phase p{margin:0;color:var(--muted);font-size:14px}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(180deg,#0b1220,#1e3a8a);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact p{color:rgba(255,255,255,.78);max-width:600px;margin:0 auto 28px}
+  .mail{display:inline-block;font-size:22px;font-weight:700;color:#fff;text-decoration:none;border-bottom:2px solid var(--accent-2);padding-bottom:2px}
+
+  footer{padding:28px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:110px}
+    .racks{max-width:420px;margin:0 auto}
+    .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat{border-bottom:1px solid rgba(255,255,255,.08)}
+    .cards,.phases,.map-wrap{grid-template-columns:1fr}
+    .phase{border-right:0;border-bottom:1px solid var(--line)}
+    nav ul{gap:16px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">Iberia Hyperscale</div>
-  <nav>
-    <a href="#proyecto">Proyecto</a>
-    <a href="#contacto">Contacto</a>
-    <a href="#en" class="lang">English</a>
-  </nav>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><span class="dot"></span>Iberia Hyperscale</a>
+    <ul>
+      <li><a class="lnk" href="#que">Qué buscamos</a></li>
+      <li><a class="lnk" href="#donde">Dónde</a></li>
+      <li><a class="lnk" href="#como">Cómo</a></li>
+      <li><a class="lnk" href="#en">EN</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="grid"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Infraestructura digital · Península ibérica</div>
+      <h1>Capacidad de cómputo para la <span>era de la IA</span>, construida en España</h1>
+      <p class="lead">Iberia Hyperscale es una plataforma de promoción de suelo y centros de datos para inteligencia artificial y computación de alta densidad, respaldada por una red internacional de inversores en infraestructura digital. España es nuestra nueva frontera de expansión en Europa.</p>
+      <a class="cta" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
+      <a class="cta ghost" href="#que">Qué buscamos</a>
+    </div>
+
+    <!-- Ilustración: racks de servidores -->
+    <svg class="racks" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de racks de servidores">
+      <defs>
+        <linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b44"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+        <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a" stop-opacity=".55"/><stop offset="1" stop-color="#0b1220" stop-opacity="0"/></linearGradient>
+        <filter id="g"><feGaussianBlur stdDeviation="2.5"/></filter>
+      </defs>
+      <!-- suelo -->
+      <ellipse cx="260" cy="380" rx="240" ry="34" fill="url(#floor)"/>
+      <!-- 3 racks en perspectiva -->
+      <g id="rack">
+        <rect x="0" y="0" width="110" height="300" rx="8" fill="url(#rk)" stroke="#334155" stroke-width="1.5"/>
+        <rect x="0" y="0" width="110" height="14" rx="6" fill="url(#top)"/>
+        <g fill="#0b1220" stroke="#273449" stroke-width="1">
+          <rect x="10" y="26" width="90" height="26" rx="3"/><rect x="10" y="60" width="90" height="26" rx="3"/>
+          <rect x="10" y="94" width="90" height="26" rx="3"/><rect x="10" y="128" width="90" height="26" rx="3"/>
+          <rect x="10" y="162" width="90" height="26" rx="3"/><rect x="10" y="196" width="90" height="26" rx="3"/>
+          <rect x="10" y="230" width="90" height="26" rx="3"/><rect x="10" y="264" width="90" height="26" rx="3"/>
+        </g>
+        <!-- luces -->
+        <g>
+          <circle cx="22" cy="39" r="2.4" fill="#22d3ee"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="73" r="2.4" fill="#60a5fa"><animate attributeName="opacity" values=".3;1;.3" dur="2.1s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="107" r="2.4" fill="#22d3ee"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="141" r="2.4" fill="#4ade80"><animate attributeName="opacity" values=".4;1;.4" dur="2.6s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="175" r="2.4" fill="#60a5fa"><animate attributeName="opacity" values="1;.2;1" dur="1.9s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="209" r="2.4" fill="#22d3ee"><animate attributeName="opacity" values=".3;1;.3" dur="1.4s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="243" r="2.4" fill="#4ade80"><animate attributeName="opacity" values="1;.4;1" dur="2.3s" repeatCount="indefinite"/></circle>
+          <circle cx="22" cy="277" r="2.4" fill="#60a5fa"><animate attributeName="opacity" values=".2;1;.2" dur="1.7s" repeatCount="indefinite"/></circle>
+        </g>
+        <g stroke="#334155" stroke-width="1.2">
+          <line x1="40" y1="39" x2="92" y2="39"/><line x1="40" y1="73" x2="92" y2="73"/><line x1="40" y1="107" x2="92" y2="107"/><line x1="40" y1="141" x2="92" y2="141"/>
+          <line x1="40" y1="175" x2="92" y2="175"/><line x1="40" y1="209" x2="92" y2="209"/><line x1="40" y1="243" x2="92" y2="243"/><line x1="40" y1="277" x2="92" y2="277"/>
+        </g>
+      </g>
+      <use href="#rack" x="70" y="70" opacity=".7" transform="scale(.9)"/>
+      <use href="#rack" x="330" y="70" opacity=".7" transform="scale(.9)"/>
+      <use href="#rack" x="205" y="60"/>
+      <!-- resplandor -->
+      <ellipse cx="260" cy="365" rx="120" ry="10" fill="#22d3ee" opacity=".25" filter="url(#g)"/>
+      <!-- líneas de datos -->
+      <g stroke="#22d3ee" stroke-width="1.2" fill="none" opacity=".5">
+        <path d="M40 330 C 120 300, 180 400, 260 350 S 420 310, 490 340" stroke-dasharray="6 8"><animate attributeName="stroke-dashoffset" from="0" to="-56" dur="2.5s" repeatCount="indefinite"/></path>
+      </g>
+    </svg>
+  </div>
 </header>
 
-<main>
-  <h1>Infraestructura digital de gran escala en la península ibérica</h1>
-  <p class="lead">Iberia Hyperscale es una plataforma de promoción de suelo y centros de datos para inteligencia artificial y computación de alta densidad, respaldada por una red internacional de inversores en infraestructura digital. España es nuestra nueva frontera de expansión en Europa.</p>
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>400<small>MW</small></b><span>Capacidad comercial de España a cierre de 2025</span></div>
+    <div class="stat"><b>2.500<small>MW</small></b><span>Previsión del sector para 2030, seis veces más</span></div>
+    <div class="stat"><b>66.900<small>M€</small></b><span>Inversión que podría movilizar el sector hasta 2030</span></div>
+    <div class="stat"><b>Top 5</b><span>Madrid, entre los cinco mayores mercados de EMEA</span></div>
+  </div>
+</div>
 
-  <section id="proyecto">
-    <h2>Qué buscamos</h2>
-    <div class="grid">
-      <div>
-        <h3>Suelo con potencia</h3>
-        <p>Parcelas industriales de 100.000 m² o más con acceso firme a la red de transporte (400 kV) y capacidad de 50 a 150 MW, ampliable.</p>
+<section id="que">
+  <div class="wrap">
+    <p class="kicker">Qué buscamos</p>
+    <h2>Suelo con energía, en el lugar correcto</h2>
+    <p class="sub">El cuello de botella de los centros de datos en Europa ya no es el terreno, es la potencia eléctrica. Buscamos emplazamientos donde las dos cosas coincidan.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>Potencia firme</h3>
+        <p>Acceso a la red de transporte (400 kV) con capacidad de 50 a 150 MW, ampliable por fases.</p>
       </div>
-      <div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Suelo industrial</h3>
+        <p>Parcelas de 100.000 m² o más, urbanizadas, con agua, fibra y accesos, y una administración que acompañe.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2"/></svg></div>
         <h3>Energía renovable</h3>
-        <p>Emplazamientos con generación renovable cercana que permitan contratos de suministro a largo plazo y cumplir los requisitos de sostenibilidad vigentes.</p>
-      </div>
-      <div>
-        <h3>Ámbito geográfico</h3>
-        <p>Extremadura, Galicia y Castilla y León en España, y Portugal, con prioridad para zonas con capacidad de red disponible.</p>
+        <p>Generación eólica y solar cercana que permita contratos a largo plazo y cumplir los requisitos de sostenibilidad.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Quiénes somos</h2>
-    <p>Un equipo de promoción con base en España y Francia que canaliza capital de una red internacional de inversores hacia infraestructura digital en la península ibérica. Tras el crecimiento de la demanda de computación para inteligencia artificial, abrimos nuevos emplazamientos en España, donde la energía renovable, el suelo y la conectividad ofrecen una de las mejores combinaciones de Europa.</p>
-    <p>Desarrollamos por fases: aseguramiento de suelo y conexión eléctrica, diseño y licencias, y construcción con operador o cliente comprometido. Trabajamos con administraciones, gestores de red y propietarios de suelo para proyectos que aporten actividad y empleo estable a su entorno.</p>
-  </section>
+<section id="donde" class="soft">
+  <div class="wrap">
+    <p class="kicker">Dónde</p>
+    <h2>Las regiones con red disponible</h2>
+    <p class="sub">Fuera de Madrid y Barcelona hay zonas con energía sobrante, suelo y apoyo institucional. Ahí es donde se construirá la próxima generación de campus.</p>
+    <div class="map-wrap">
+      <!-- Mapa estilizado de la península -->
+      <svg class="map" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de la península ibérica con las regiones objetivo">
+        <defs>
+          <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eef8"/><stop offset="1" stop-color="#dbe4f3"/></linearGradient>
+        </defs>
+        <path fill="url(#land)" stroke="#c7d2e3" stroke-width="2" stroke-linejoin="round"
+          d="M70 120 L120 95 L165 85 L215 78 L265 70 L320 68 L372 60 L425 52 L470 55 L512 62 L545 80 L552 110 L540 150 L548 190 L560 240 L545 290 L520 330 L505 370 L475 410 L430 440 L385 462 L340 470 L290 468 L250 455 L205 440 L170 420 L140 390 L120 350 L95 310 L80 270 L60 230 L52 190 L58 155 Z"/>
+        <!-- Portugal (línea de frontera sugerida) -->
+        <path d="M120 200 L150 220 L140 270 L160 320 L150 380 L170 420" fill="none" stroke="#c7d2e3" stroke-width="2" stroke-dasharray="4 6"/>
+        <!-- líneas eléctricas -->
+        <g stroke="#93c5fd" stroke-width="1.5" fill="none" opacity=".8">
+          <path d="M150 120 L200 300 L300 300 L380 330"/>
+          <path d="M200 300 L290 200"/>
+          <path d="M300 300 L250 420"/>
+        </g>
+        <!-- pins -->
+        <g>
+          <g transform="translate(150,120)"><circle r="18" fill="#2563eb" opacity=".15"><animate attributeName="r" values="12;24;12" dur="2.4s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Galicia</text></g>
+          <g transform="translate(290,200)"><circle r="18" fill="#2563eb" opacity=".15"><animate attributeName="r" values="12;24;12" dur="2.8s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Castilla y León</text></g>
+          <g transform="translate(200,300)"><circle r="18" fill="#22d3ee" opacity=".25"><animate attributeName="r" values="12;26;12" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="#0891b2" stroke="#fff" stroke-width="2"/><text x="16" y="5" font-size="15" font-weight="800" fill="#0b1220" font-family="Inter,Arial">Extremadura</text></g>
+          <g transform="translate(150,380)"><circle r="18" fill="#2563eb" opacity=".15"><animate attributeName="r" values="12;24;12" dur="3s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Portugal</text></g>
+          <g transform="translate(380,330)"><circle r="5" fill="#94a3b8"/><text x="12" y="5" font-size="12" fill="#5b6b7f" font-family="Inter,Arial">Madrid</text></g>
+        </g>
+      </svg>
+      <ul class="legend">
+        <li><span class="pin"></span><div><b>Extremadura</b><span>Produce seis veces la electricidad que consume. Nuevas subestaciones de 400 kV y campus de IA en desarrollo.</span></div></li>
+        <li><span class="pin"></span><div><b>Galicia</b><span>La comunidad con más capacidad de red disponible para nueva demanda y gran parque eólico.</span></div></li>
+        <li><span class="pin"></span><div><b>Castilla y León</b><span>Suelo abundante, clima frío y segunda mayor capacidad libre de la red de transporte.</span></div></li>
+        <li><span class="pin"></span><div><b>Portugal</b><span>Lisboa como segundo polo ibérico, con cables submarinos y energía renovable.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section id="contacto">
-    <h2>Contacto</h2>
-    <p><a class="mail" href="mailto:info@iberiahyperscale.com">info@iberiahyperscale.com</a></p>
-  </section>
+<section id="como">
+  <div class="wrap">
+    <p class="kicker">Cómo trabajamos</p>
+    <h2>Por fases, con el riesgo bajo control</h2>
+    <p class="sub">El capital grande solo entra cuando la potencia está asegurada y hay un cliente comprometido.</p>
+    <div class="phases">
+      <div class="phase"><div class="n">01</div><h3>Suelo y conexión</h3><p>Opción sobre el terreno, solicitud de acceso a la red, ingeniería básica y licencias. Capital limitado, máximo valor creado.</p></div>
+      <div class="phase"><div class="n">02</div><h3>Diseño y cliente</h3><p>Proyecto técnico, autorizaciones ambientales y precomercialización con operadores e hyperscalers.</p></div>
+      <div class="phase"><div class="n">03</div><h3>Construcción y operación</h3><p>Edificación modular por bloques de 20 a 50 MW, refrigeración sin consumo de agua y suministro renovable a largo plazo.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section id="en">
-    <h2>English</h2>
-    <p>Iberia Hyperscale is a land and data centre development platform for AI and high-density computing workloads in the Iberian Peninsula, backed by an international network of digital infrastructure investors. Spain is our new frontier of expansion in Europe. We are seeking powered industrial land (100,000 m² or more, 50 to 150 MW scalable, firm 400 kV grid access) in Extremadura, Galicia, Castilla y León and Portugal. Contact: <a class="mail" href="mailto:info@iberiahyperscale.com">info@iberiahyperscale.com</a></p>
-  </section>
-</main>
+<section id="en" class="soft">
+  <div class="wrap">
+    <p class="kicker">English</p>
+    <h2>Compute capacity for the AI era, built in Iberia</h2>
+    <p class="sub" style="margin-bottom:0">Iberia Hyperscale is a land and data centre development platform for AI and high-density computing workloads in the Iberian Peninsula, backed by an international network of digital infrastructure investors. Spain is our new frontier of expansion in Europe. We are seeking powered industrial land (100,000 m² or more, 50 to 150 MW scalable, firm 400 kV grid access) in Extremadura, Galicia, Castilla y León and Portugal.</p>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2>¿Tiene suelo, potencia o un proyecto?</h2>
+    <p>Hablamos con administraciones, gestores de red, propietarios de suelo y operadores. Escríbanos.</p>
+    <a class="mail" href="mailto:info@iberiahyperscale.com">info@iberiahyperscale.com</a>
+  </div>
+</section>
 
 <footer>
-  <p>© 2026 Iberia Hyperscale. Todos los derechos reservados.</p>
-  <p>Este sitio es informativo y no constituye una oferta de inversión ni de servicios.</p>
+  <div class="wrap">
+    <span>© 2026 Iberia Hyperscale. Todos los derechos reservados.</span>
+    <span>Sitio informativo. No constituye una oferta de inversión ni de servicios. Cifras de mercado: SpainDC, Cushman &amp; Wakefield.</span>
+  </div>
 </footer>
 </body>
 </html>
