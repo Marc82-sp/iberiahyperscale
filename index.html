@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iberia Hyperscale</title>
-<meta name="description" content="Plataforma de promoción de suelo y centros de datos para inteligencia artificial en la península ibérica.">
+<meta name="description" content="Plataforma de promoción de suelo, centros de datos para inteligencia artificial y almacenamiento de energía con baterías en la península ibérica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +63,19 @@
   .card h3{margin:0 0 8px;font-size:18px;font-weight:700}
   .card p{margin:0;color:var(--muted);font-size:15px}
 
+
+  /* BATERIAS */
+  .bess{background:linear-gradient(180deg,#0f1b33 0%,#0b1220 100%);color:#fff}
+  .bess .kicker{color:var(--accent-2)}
+  .bess .sub{color:rgba(255,255,255,.75)}
+  .bess-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  .bess .cards{grid-template-columns:1fr 1fr}
+  .bess .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  .bess .card:hover{box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .bess .card p{color:rgba(255,255,255,.7)}
+  .bess .card .ico{background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(74,222,128,.2))}
+  .battery{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+
   /* MAP */
   .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   .map{width:100%;height:auto}
@@ -95,7 +108,7 @@
     .stats .wrap{grid-template-columns:repeat(2,1fr)}
     .stat:nth-child(2){border-right:0}
     .stat{border-bottom:1px solid rgba(255,255,255,.08)}
-    .cards,.phases,.map-wrap{grid-template-columns:1fr}
+    .cards,.phases,.map-wrap,.bess-grid,.bess .cards{grid-template-columns:1fr}
     .phase{border-right:0;border-bottom:1px solid var(--line)}
     nav ul{gap:16px}
   }
@@ -108,6 +121,7 @@
     <a class="brand" href="#"><span class="dot"></span>Iberia Hyperscale</a>
     <ul>
       <li><a class="lnk" href="#que">Qué buscamos</a></li>
+      <li><a class="lnk" href="#baterias">Almacenamiento</a></li>
       <li><a class="lnk" href="#donde">Dónde</a></li>
       <li><a class="lnk" href="#como">Cómo</a></li>
       <li><a class="lnk" href="#en">EN</a></li>
@@ -119,9 +133,9 @@
   <div class="grid"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Infraestructura digital · Península ibérica</div>
+      <div class="eyebrow">Infraestructura digital y energética · Península ibérica</div>
       <h1>Capacidad de cómputo para la <span>era de la IA</span>, construida en España</h1>
-      <p class="lead">Iberia Hyperscale es una plataforma de promoción de suelo y centros de datos para inteligencia artificial y computación de alta densidad, respaldada por una red internacional de inversores en infraestructura digital. España es nuestra nueva frontera de expansión en Europa.</p>
+      <p class="lead">Iberia Hyperscale es una plataforma de promoción de suelo, centros de datos para inteligencia artificial y almacenamiento de energía con baterías, respaldada por una red internacional de inversores en infraestructura digital y energética. España es nuestra nueva frontera de expansión en Europa.</p>
       <a class="cta" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
       <a class="cta ghost" href="#que">Qué buscamos</a>
     </div>
@@ -209,6 +223,72 @@
   </div>
 </section>
 
+<section id="baterias" class="bess">
+  <div class="wrap">
+    <p class="kicker">Almacenamiento de energía</p>
+    <h2>Baterías conectadas a la red</h2>
+    <p class="sub">España produce cada vez más energía solar y eólica, pero no siempre cuando se necesita. Las baterías la guardan en las horas de sobra y la devuelven cuando la red la pide. Es la pieza que hace posible una red 100&nbsp;% renovable y que da energía estable a los centros de datos.</p>
+    <div class="bess-grid">
+      <!-- Ilustración: contenedores de baterías -->
+      <svg class="battery" viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de contenedores de baterías junto a una subestación">
+        <defs>
+          <linearGradient id="cont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+          <linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0891b2" stop-opacity=".45"/><stop offset="1" stop-color="#0b1220" stop-opacity="0"/></linearGradient>
+        </defs>
+        <ellipse cx="260" cy="320" rx="240" ry="30" fill="url(#fl2)"/>
+        <!-- sol -->
+        <g transform="translate(440,60)"><circle r="22" fill="#fbbf24" opacity=".9"/><circle r="34" fill="#fbbf24" opacity=".15"><animate attributeName="r" values="28;40;28" dur="3s" repeatCount="indefinite"/></circle></g>
+        <!-- torre eléctrica -->
+        <g stroke="#64748b" stroke-width="2" fill="none">
+          <path d="M60 300 L80 120 L100 300 M68 230 L92 230 M72 180 L88 180 M80 120 L80 100 M58 140 L102 140"/>
+          <path d="M102 140 C 180 150, 220 160, 300 150" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2s" repeatCount="indefinite"/></path>
+        </g>
+        <!-- contenedores -->
+        <defs><g id="box">
+          <rect x="0" y="0" width="150" height="62" rx="4" fill="url(#cont)" stroke="#64748b"/>
+          <g stroke="#64748b" stroke-width="1"><line x1="25" y1="6" x2="25" y2="56"/><line x1="50" y1="6" x2="50" y2="56"/><line x1="75" y1="6" x2="75" y2="56"/><line x1="100" y1="6" x2="100" y2="56"/><line x1="125" y1="6" x2="125" y2="56"/></g>
+          <rect x="6" y="-8" width="20" height="8" rx="2" fill="#475569"/>
+        </g></defs>
+        <use href="#box" x="150" y="190"/>
+        <use href="#box" x="320" y="190"/>
+        <use href="#box" x="150" y="255"/>
+        <use href="#box" x="320" y="255"/>
+        <!-- indicadores de carga -->
+        <g>
+          <rect x="230" y="150" width="70" height="26" rx="6" fill="#0b1220" stroke="#22d3ee"/>
+          <rect x="300" y="157" width="5" height="12" rx="1" fill="#22d3ee"/>
+          <rect x="235" y="155" width="10" height="16" rx="2" fill="#4ade80"><animate attributeName="opacity" values="1;1;1;1" dur="2s" repeatCount="indefinite"/></rect>
+          <rect x="248" y="155" width="10" height="16" rx="2" fill="#4ade80"><animate attributeName="opacity" values="0;1;1;1" dur="2s" repeatCount="indefinite"/></rect>
+          <rect x="261" y="155" width="10" height="16" rx="2" fill="#4ade80"><animate attributeName="opacity" values="0;0;1;1" dur="2s" repeatCount="indefinite"/></rect>
+          <rect x="274" y="155" width="10" height="16" rx="2" fill="#4ade80"><animate attributeName="opacity" values="0;0;0;1" dur="2s" repeatCount="indefinite"/></rect>
+        </g>
+      </svg>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></svg></div>
+          <h3>Nudos con capacidad</h3>
+          <p>Subestaciones de distribución y transporte con 20 a 150 MW disponibles para almacenamiento.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>Parcelas pequeñas</h3>
+          <p>De 1 a 5 hectáreas junto a la subestación, fuera de zonas inundables y protegidas, en compra o alquiler a largo plazo.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Junto a renovables</h3>
+          <p>Zonas con mucha generación solar y eólica, donde guardar energía barata y devolverla en las horas punta.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Rápido de construir</h3>
+          <p>Instalaciones modulares en contenedores, operativas en meses una vez obtenidos los permisos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="donde" class="soft">
   <div class="wrap">
     <p class="kicker">Dónde</p>
@@ -236,6 +316,7 @@
           <g transform="translate(290,200)"><circle r="18" fill="#2563eb" opacity=".15"><animate attributeName="r" values="12;24;12" dur="2.8s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Castilla y León</text></g>
           <g transform="translate(200,300)"><circle r="18" fill="#22d3ee" opacity=".25"><animate attributeName="r" values="12;26;12" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="#0891b2" stroke="#fff" stroke-width="2"/><text x="16" y="5" font-size="15" font-weight="800" fill="#0b1220" font-family="Inter,Arial">Extremadura</text></g>
           <g transform="translate(150,380)"><circle r="18" fill="#2563eb" opacity=".15"><animate attributeName="r" values="12;24;12" dur="3s" repeatCount="indefinite"/></circle><circle r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Portugal</text></g>
+          <g transform="translate(320,410)"><circle r="18" fill="#4ade80" opacity=".2"><animate attributeName="r" values="12;24;12" dur="2.6s" repeatCount="indefinite"/></circle><circle r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/><text x="14" y="-10" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial">Andalucía</text></g>
           <g transform="translate(380,330)"><circle r="5" fill="#94a3b8"/><text x="12" y="5" font-size="12" fill="#5b6b7f" font-family="Inter,Arial">Madrid</text></g>
         </g>
       </svg>
@@ -243,6 +324,7 @@
         <li><span class="pin"></span><div><b>Extremadura</b><span>Produce seis veces la electricidad que consume. Nuevas subestaciones de 400 kV y campus de IA en desarrollo.</span></div></li>
         <li><span class="pin"></span><div><b>Galicia</b><span>La comunidad con más capacidad de red disponible para nueva demanda y gran parque eólico.</span></div></li>
         <li><span class="pin"></span><div><b>Castilla y León</b><span>Suelo abundante, clima frío y segunda mayor capacidad libre de la red de transporte.</span></div></li>
+        <li><span class="pin" style="background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.15)"></span><div><b>Andalucía</b><span>Una de las regiones con más sol de Europa y nudos de red con capacidad para almacenamiento con baterías.</span></div></li>
         <li><span class="pin"></span><div><b>Portugal</b><span>Lisboa como segundo polo ibérico, con cables submarinos y energía renovable.</span></div></li>
       </ul>
     </div>
@@ -266,14 +348,14 @@
   <div class="wrap">
     <p class="kicker">English</p>
     <h2>Compute capacity for the AI era, built in Iberia</h2>
-    <p class="sub" style="margin-bottom:0">Iberia Hyperscale is a land and data centre development platform for AI and high-density computing workloads in the Iberian Peninsula, backed by an international network of digital infrastructure investors. Spain is our new frontier of expansion in Europe. We are seeking powered industrial land (100,000 m² or more, 50 to 150 MW scalable, firm 400 kV grid access) in Extremadura, Galicia, Castilla y León and Portugal.</p>
+    <p class="sub" style="margin-bottom:0">Iberia Hyperscale is a land and data centre development platform for AI and high-density computing workloads in the Iberian Peninsula, backed by an international network of digital infrastructure investors. Spain is our new frontier of expansion in Europe. We also develop grid-scale battery energy storage, seeking 1 to 5 hectare plots next to substations with 20 to 150 MW of available capacity. For data centres, we are seeking powered industrial land (100,000 m² or more, 50 to 150 MW scalable, firm 400 kV grid access) in Extremadura, Galicia, Castilla y León and Portugal.</p>
   </div>
 </section>
 
 <section id="contacto" class="contact">
   <div class="wrap">
-    <h2>¿Tiene suelo, potencia o un proyecto?</h2>
-    <p>Hablamos con administraciones, gestores de red, propietarios de suelo y operadores. Escríbanos.</p>
+    <h2>¿Tiene suelo junto a una subestación, potencia o un proyecto?</h2>
+    <p>Hablamos con administraciones, gestores de red, propietarios de suelo, promotores y operadores. Escríbanos.</p>
     <a class="mail" href="mailto:info@iberiahyperscale.com">info@iberiahyperscale.com</a>
   </div>
 </section>
